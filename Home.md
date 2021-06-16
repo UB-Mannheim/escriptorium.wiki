@@ -1,0 +1,42 @@
+# Escriptorium for UB Mannheim
+
+UB Mannheim tests _escriptorium_ in its digitisation and OCR workflow.
+
+## Installation
+
+A test installation was done on server ocr-01.
+
+### Preconditions
+
+* sufficient free disk space for /var/lib/containers
+* sufficient free disk space for /var/tmp (19 GiB is not enough)
+* tested with Debian bullseye and Podman instead of Docker
+
+### Podman
+
+#### Running with docker-compose (root)
+
+    sudo apt install podman
+    sudo systemctl start podman
+    python3 -m venv ~/venv
+    source ~/venv/bin/activate
+    pip install docker-compose
+
+    docker-compose up -d --build
+
+#### Running with podman-compose (no root)
+
+    python3 -m venv ~/venv
+    source ~/venv/bin/activate
+
+    # The stable podman-compose from PyPI fails.
+    # See https://github.com/containers/podman-compose/issues/235.
+    pip install podman-compose
+    podman-compose up -d --build
+
+    # The suggested newer version of podman-compose fails, too.
+    pip install https://github.com/containers/podman-compose/archive/devel.tar.gz
+    podman-compose up -d --build
+    #   File "/home/stweil/venv/lib/python3.9/site-packages/podman_compose.py", line 711, in run
+    #     print(" ".join(cmd_ls))
+    # TypeError: sequence item 75: expected str instance, int found
