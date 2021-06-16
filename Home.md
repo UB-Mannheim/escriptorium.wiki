@@ -16,6 +16,8 @@ A test installation was done on server ocr-01.
 
 #### Running with docker-compose (root)
 
+This did not work and was not examined closer.
+
     sudo apt install podman
     sudo systemctl start podman
     python3 -m venv ~/venv
@@ -26,6 +28,8 @@ A test installation was done on server ocr-01.
 
 #### Running with podman-compose (no root)
 
+This seems to work, but requires a [patch for podman-compose](https://github.com/containers/podman-compose/pull/305).
+
     python3 -m venv ~/venv
     source ~/venv/bin/activate
 
@@ -35,6 +39,7 @@ A test installation was done on server ocr-01.
     podman-compose up -d --build
 
     # The suggested newer version of podman-compose fails, too.
+    # It works as soon as pull request #305 is applied.
     pip install https://github.com/containers/podman-compose/archive/devel.tar.gz
     podman-compose up -d --build
     #   File "/home/stweil/venv/lib/python3.9/site-packages/podman_compose.py", line 711, in run
