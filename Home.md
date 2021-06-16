@@ -1,6 +1,6 @@
-# Escriptorium for UB Mannheim
+# eScriptorium for UB Mannheim
 
-UB Mannheim tests _escriptorium_ in its digitisation and OCR workflow.
+UB Mannheim tests _eScriptorium_ in its digitisation and OCR workflow.
 
 ## Installation
 
@@ -10,7 +10,7 @@ A test installation was done on server ocr-01.
 
 * sufficient free disk space for /var/lib/containers
 * sufficient free disk space for /var/tmp (19 GiB is not enough)
-* tested with Debian bullseye and Podman instead of Docker
+* tested with Debian bullseye, using Podman instead of Docker
 
 ### Podman
 
@@ -28,7 +28,8 @@ This did not work and was not examined closer.
 
 #### Running with podman-compose (no root)
 
-This seems to work, but requires a [patch for podman-compose](https://github.com/containers/podman-compose/pull/305).
+This seems to work, but required a [patch for podman-compose](https://github.com/containers/podman-compose/pull/305).
+Meanwhile that patch was accepted, so it is no longer necessary to apply it locally.
 
     python3 -m venv ~/venv
     source ~/venv/bin/activate
