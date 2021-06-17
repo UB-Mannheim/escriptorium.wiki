@@ -46,3 +46,11 @@ Meanwhile that patch was accepted, so it is no longer necessary to apply it loca
     #   File "/home/stweil/venv/lib/python3.9/site-packages/podman_compose.py", line 711, in run
     #     print(" ".join(cmd_ls))
     # TypeError: sequence item 75: expected str instance, int found
+
+## Links
+
+* http://lectaurep.paris.inria.fr/document/117/part/2502/edit/ Demo instance
+* https://gitlab.inria.fr/scripta/escriptorium/-/wikis/full-install Installation
+* https://gitlab.inria.fr/scripta/escriptorium/-/wikis/docker-install Installation
+* https://github.com/cltk/escriptorium-deploy Installation
+* https://lectaurep.hypotheses.org/documentation/prendre-en-main-escriptorium Documentation
