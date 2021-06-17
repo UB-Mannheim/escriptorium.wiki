@@ -53,5 +53,6 @@ Meanwhile that patch was accepted, so it is no longer necessary to apply it loca
 * https://gitlab.inria.fr/scripta/escriptorium/-/wikis/full-install Installation
 * https://gitlab.inria.fr/scripta/escriptorium/-/wikis/docker-install Installation
 * https://github.com/cltk/escriptorium-deploy Installation
-* https://lectaurep.hypotheses.org/documentation/prendre-en-main-escriptorium Documentation
+* https://lectaurep.hypotheses.org/documentation/prendre-en-main-escriptorium Documentation (French)
 * https://doi.org/10.1109/ICDARW.2019.10032 Publication
+* https://lectaurep.hypotheses.org/documentation/de-transkribus-a-escriptorium Documentation (French)
