@@ -69,6 +69,22 @@ It is based on the official [instructions for a full installation](https://gitla
 The Python modules used by eScriptorium require Python 3.7 which is not provided by Debian bullseye.
 Therefore it is necessary to build your own Python 3.7 and use that for the installation.
 
+#### Installation
+
+```
+git clone git@gitlab.inria.fr:scripta/escriptorium.git
+cd escriptorium
+
+python3.7 -m venv venv3.7
+source venv3.7/bin/activate
+pip install --upgrade pip setuptools
+pip install -r app/requirements.txt
+pip install -r app/requirements-dev.txt
+
+export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
+
+```
+
 ## Links
 
 * http://lectaurep.paris.inria.fr/document/117/part/2502/edit/ Demo instance
