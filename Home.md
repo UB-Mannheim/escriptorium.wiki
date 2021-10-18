@@ -1,6 +1,7 @@
 # eScriptorium for UB Mannheim
 
 UB Mannheim tests _eScriptorium_ in its digitisation and OCR workflow.
+The test installation is available [online](https://ocr-bw.bib.uni-mannheim.de/escriptorium/).
 
 ## Installation
 
@@ -8,11 +9,15 @@ A test installation was done on the servers ocr-01 and ub-blade-10.
 
 ### Preconditions
 
-* sufficient free disk space for /var/lib/containers
-* sufficient free disk space for /var/tmp (19 GiB is not enough)
-* tested with Debian bullseye, using Podman 3.3.1 from Debian bookworm instead of Docker
+* tested with Debian bullseye
 
 ### Podman
+
+#### Preconditions
+
+* using Podman 3.3.1 from Debian bookworm instead of Docker
+* sufficient free disk space for /var/lib/containers
+* sufficient free disk space for /var/tmp (19 GiB is not enough)
 
 #### Running with docker-compose (root)
 
@@ -48,6 +53,21 @@ Therefore either change these entries to qualified ones or add the line
     # but requires a recent version of podman (>= 3.3.0).
     pip install https://github.com/containers/podman-compose/archive/devel.tar.gz
     podman-compose up -d --build
+
+#### Open issues
+
+The installation with Podman works, but it was not possible to use it behind a web proxy in a non-root URL.
+
+### Full installation
+
+This is the current installation which works on https://ocr-bw.bib.uni-mannheim.de/escriptorium/.
+
+It is based on the official [instructions for a full installation](https://gitlab.inria.fr/scripta/escriptorium/-/wikis/full-install).
+
+#### Preconditions
+
+The Python modules used by eScriptorium require Python 3.7 which is not provided by Debian bullseye.
+Therefore it is necessary to build your own Python 3.7 and use that for the installation.
 
 ## Links
 
