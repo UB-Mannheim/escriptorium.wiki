@@ -85,6 +85,11 @@ export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
 
 ```
 
+## Open issues
+
+* Sending e-mails with the current full installation does not work (no e-mail is sent).
+* Running a full installation with Apache2 and WSGI does not work because Debian bullseye provides a `libapache2-mod-wsgi-py3` based on Python 3.9 instead of the require 3.7.
+
 ## Links
 
 * http://lectaurep.paris.inria.fr/document/117/part/2502/edit/ Demo instance
