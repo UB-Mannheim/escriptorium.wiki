@@ -87,8 +87,9 @@ export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
 
 ## Open issues
 
-* Sending e-mails with the current full installation does not work (no e-mail is sent).
 * Running a full installation with Apache2 and WSGI does not work because Debian bullseye provides a `libapache2-mod-wsgi-py3` based on Python 3.9 instead of the require 3.7.
+
+* Running in a non root URL does not work correctly.
 
 ## Closed issues
 
@@ -97,6 +98,15 @@ The following error was caused by a wrong column `line_offset` in database table
 ```
 psycopg2.IntegrityError: FEHLER:  NULL-Wert in Spalte »line_offset« von Relation »core_document« verletzt Not-Null-Constraint
 DETAIL:  Fehlgeschlagene Zeile enthält (1, Max Mustermann, 0, 2021-10-19 11:15:05.445587+02, 2021-10-19 11:15:05.445608+02, 1, null, ltr, 86, 2, null).
+```
+
+Sending e-mails with the full installation requires valid settings for `ADMINS`, `DEFAULT_FROM_EMAIL`, `EMAIL_BACKEND` and `EMAIL_HOST`:
+
+```
+ADMINS = ['Administrator <admin@bib.uni-mannheim.de>']
+DEFAULT_FROM_EMAIL = 'noreply@bib.uni-mannheim.de'
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'localhost'
 ```
 
 ## Links
