@@ -85,6 +85,15 @@ export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
 
 ```
 
+#### Running
+
+```
+export DJANGO_SETTINGS_MODULE="escriptorium.local_settings"
+celery -A escriptorium worker --loglevel DEBUG --hostname ub-blade-10.bib.uni-mannheim.de &
+sleep 20
+python manage.py runserver --settings escriptorium.local_settings
+```
+
 ## Open issues
 
 * Running a full installation with Apache2 and WSGI does not work because Debian bullseye provides a `libapache2-mod-wsgi-py3` based on Python 3.9 instead of the require 3.7.
