@@ -33,5 +33,28 @@ export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
 EOT
 
 # Hier ab- und wieder anmelden. Dann weiter wie folgt.
+```
+
+```
+git clone https://gitlab.com/scripta/escriptorium.git
+cd escriptorium/
+time pyenv install 3.7.12
+pyenv virtualenv 3.7.12 ocr
+cd escriptorium
+pyenv local ocr
+pip install -U pip setuptools
+pip install -r app/requirements.txt
+pip install -r app/requirements-dev.txt 
+cp app/escriptorium/local_settings.py.example app/escriptorium/local_settings.py
+sed -i "s/provideyourusernamehere/$USER/; s/# 'USER'/'USER'/"  app/escriptorium/local_settings.py
+echo "CELERY_TASK_ALWAYS_EAGER = True" | cat >>  app/escriptorium/local_settings.py
+cd front/
+npm audit fix
+npm install
+npm run production
+cd ../app/
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver 0.0.0.0:8000 --settings=escriptorium.local_settings
 
 ```
