@@ -35,6 +35,10 @@ If those tools are not already installed (`/usr/bin/python3 --version` shows err
 
     xcode-select --install
 
+If Python 3.8 still does not work, running this command should help:
+
+    sudo xcode-select --switch /Library/Developer/CommandLineTools
+
 Then create a virtual Python environment and activate it:
 
     /usr/bin/python3 -m venv $HOME/venv3.8
@@ -43,6 +47,10 @@ Then create a virtual Python environment and activate it:
 Update / install some basic Python packages:
 
     pip install -U pip setuptools wheel
+
+Maybe the following hack is required before the required Python packages can be installed:
+
+    ln -s /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.8/lib/python3.8/config-3.8-darwin $VIRTUAL_ENV/lib/python3.8           
 
 Install the required Python packages:
 
