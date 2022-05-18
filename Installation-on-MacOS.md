@@ -9,7 +9,7 @@ Get Homebrew using this command:
 
 Then install the additional tools:
 
-    brew install node openssl postgresql redis
+    brew install node openssl postgresql redis vips
 
 Check the status of the `postgresql` and `redis` services:
 
