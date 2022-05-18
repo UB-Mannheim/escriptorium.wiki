@@ -28,10 +28,14 @@ Get the latest source code from GitLab and install it in your `HOME` directory:
 
     git clone https://gitlab.com/scripta/escriptorium.git $HOME/escriptorium
 
-## Install Python modules
+## Install Python an Python modules
 
-MacOS already provides Python 3.8 which can be used for eScriptorium.
-Create a virtual Python environment and activate it:
+MacOS already provides Python 3.8 which can be used for eScriptorium as part of the Command Line Deeloper Tools.
+If those tools are not already installed (`/usr/bin/python3 --version` shows error message), those tools should be installed first:
+
+    xcode-select --install
+
+Then create a virtual Python environment and activate it:
 
     /usr/bin/python3 -m venv $HOME/venv3.8
     source $HOME/venv3.8/bin/activate
