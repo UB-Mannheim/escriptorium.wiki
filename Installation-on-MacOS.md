@@ -40,14 +40,18 @@ Then create a virtual Python environment and activate it:
     /usr/bin/python3 -m venv $HOME/venv3.8
     source $HOME/venv3.8/bin/activate
 
-Install the required Python modules:
+Update / install some basic Python packages:
+
+    pip install -U pip setuptools wheel
+
+Install the required Python packages:
 
     export CPPFLAGS="-I$(brew --prefix)/opt/openssl@3/include"
     export LDFLAGS="-L$(brew --prefix)/opt/openssl@3/lib"
     # The scipy version in requirements.txt cannot be installed.
     pip install $(cat $HOME/escriptorium/app/requirements.txt|grep -v "^#"|grep -v scipy)
 
-## Install Node modules
+## Install Node packages
 
 Get the Node modules and build the local code using these commands:
 
