@@ -76,8 +76,6 @@ Get the Node modules and build the local code using these commands:
 ## Final installation steps
 
     createdb escriptorium
-    createuser --superuser stefan
-    createuser --superuser postgres
     cd $HOME/escriptorium/app
 
     # Copy the local settings. Optionally edit them for example to disable the development mode.
@@ -88,7 +86,15 @@ Get the Node modules and build the local code using these commands:
 
 ## Run eScriptorium
 
+Activate the virtual Python environment if it is not still active:
+
+    source $HOME/venv3.8/bin/activate
+
+Run the worker process and the web application:
+
     export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
+    cd $HOME/escriptorium/app
     celery -A escriptorium worker -l DEBUG &
     python manage.py runserver --settings escriptorium.local_settings
 
+Now connect your web browser to http://localhost:8000/ and login with username and password `admin`.
