@@ -27,8 +27,8 @@ Create a virtual Python environment and activate it:
 
 Install the required Python modules:
 
-    export CPPFLAGS="-I/opt/homebrew/opt/openssl@3/include"
-    export LDFLAGS="-L/opt/homebrew/opt/openssl@3/lib"
+    export CPPFLAGS="-I$(brew --prefix)/opt/openssl@3/include"
+    export LDFLAGS="-L$(brew --prefix)/opt/openssl@3/lib"
     # The scipy version in requirements.txt cannot be installed.
     pip install $(cat $HOME/escriptorium/app/requirements.txt|grep -v "^#"|grep -v scipy)
 
