@@ -9,7 +9,7 @@ Get Homebrew using this command:
 
 Then install the additional tools:
 
-    brew install npm openssl postgresql redis
+    brew install node openssl postgresql redis
 
 ## Get the source code
 
@@ -32,9 +32,9 @@ Install the required Python modules:
     # The scipy version in requirements.txt cannot be installed.
     pip install $(cat $HOME/escriptorium/app/requirements.txt|grep -v "^#"|grep -v scipy)
 
-## Install NPM modules
+## Install Node modules
 
-Get the NPM modules and build the local code using these commands:
+Get the Node modules and build the local code using these commands:
 
     cd $HOME/escriptorium/front
     npm install
