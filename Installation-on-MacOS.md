@@ -85,3 +85,10 @@ Get the Node modules and build the local code using these commands:
 
     python manage.py check --settings escriptorium.local_settings
     python manage.py migrate --settings escriptorium.local_settings
+
+## Run eScriptorium
+
+    export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
+    celery -A escriptorium worker -l DEBUG &
+    python manage.py runserver --settings escriptorium.local_settings
+
