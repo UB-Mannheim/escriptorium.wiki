@@ -11,6 +11,17 @@ Then install the additional tools:
 
     brew install node openssl postgresql redis
 
+Check the status of the `postgresql` and `redis` services:
+
+    brew services
+
+Both services should have the status "started", otherwise start them now:
+
+    brew services start postgresql
+    brew services start redis
+
+and check the status again.
+
 ## Get the source code
 
 Get the latest source code from GitLab and install it in your `HOME` directory:
