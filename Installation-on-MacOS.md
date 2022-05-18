@@ -1,0 +1,52 @@
+# Installation on MacOS
+
+## Preconditions
+
+The installation on MacOS needs some additional tools which are provided by [Homebrew](https://brew.sh/) for example.
+Get Homebrew using this command:
+
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+Then install the additional tools:
+
+    brew install npm openssl postgresql redis
+
+## Get the source code
+
+Get the latest source code from GitLab and install it in your `HOME` directory:
+
+    git clone https://gitlab.com/scripta/escriptorium.git $HOME/escriptorium
+
+## Install Python modules
+
+MacOS already provides Python 3.8 which can be used for eScriptorium.
+Create a virtual Python environment and activate it:
+
+    /usr/bin/python3 -m venv $HOME/venv3.8
+    source $HOME/venv3.8/bin/activate
+
+Install the required Python modules:
+
+    export CPPFLAGS="-I/opt/homebrew/opt/openssl@3/include"
+    export LDFLAGS="-L/opt/homebrew/opt/openssl@3/lib"
+    # The scipy version in requirements.txt cannot be installed.
+    pip install $(cat $HOME/escriptorium/app/requirements.txt|grep -v "^#"|grep -v scipy)
+
+## Install NPM modules
+
+Get the NPM modules and build the local code using these commands:
+
+    cd $HOME/escriptorium/front
+    npm install
+    # Optionally run the following command to fix security issues.
+    npm audit fix
+    npm run build
+
+## Final installation steps
+
+    createuser --superuser stefan
+    createuser --superuser postgres
+    cd $HOME/escriptorium/app
+    cp escriptorium/local_settings.py{.example,}
+    python manage.py check --settings escriptorium.local_settings
+    python manage.py migrate --settings escriptorium.local_settings
