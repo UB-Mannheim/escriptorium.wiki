@@ -59,6 +59,10 @@ Install the required Python packages:
     # The scipy version in requirements.txt cannot be installed.
     pip install $(cat $HOME/escriptorium/app/requirements.txt|grep -v "^#"|grep -v scipy)
 
+Unless the development mode is disabled later in the local settings, some additional packages are required:
+
+    pip install -r $HOME/escriptorium/app/requirements-dev.txt
+
 ## Install Node packages
 
 Get the Node modules and build the local code using these commands:
@@ -71,9 +75,13 @@ Get the Node modules and build the local code using these commands:
 
 ## Final installation steps
 
+    createdb escriptorium
     createuser --superuser stefan
     createuser --superuser postgres
     cd $HOME/escriptorium/app
+
+    # Copy the local settings. Optionally edit them for example to disable the development mode.
     cp escriptorium/local_settings.py{.example,}
+
     python manage.py check --settings escriptorium.local_settings
     python manage.py migrate --settings escriptorium.local_settings
