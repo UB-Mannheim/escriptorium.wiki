@@ -101,4 +101,4 @@ Now connect your web browser to http://localhost:8000/ and login with username a
 
 ## Using GPU
 
-Latest pytorch should support acelerated training, see https://pytorch.org/blog/introducing-accelerated-pytorch-training-on-mac/. This still has to be tested with kraken. Updated installation instructions will follow.
+Latest pytorch should support accelerated training, see https://pytorch.org/blog/introducing-accelerated-pytorch-training-on-mac/. This still has to be tested with kraken. Updated installation instructions will follow.
