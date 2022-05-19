@@ -98,3 +98,7 @@ Run the worker process and the web application:
     python manage.py runserver --settings escriptorium.local_settings
 
 Now connect your web browser to http://localhost:8000/ and login with username and password `admin`.
+
+## Using GPU
+
+Latest pytorch should support acelerated training, see https://pytorch.org/blog/introducing-accelerated-pytorch-training-on-mac/. This still has to be tested with kraken. Updated installation instructions will follow.
