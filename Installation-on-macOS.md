@@ -1,8 +1,8 @@
-# Installation on MacOS
+# Installation on macOS
 
 ## Preconditions
 
-The installation on MacOS needs some additional tools which are provided by [Homebrew](https://brew.sh/) for example.
+The installation on macOS needs some additional tools which are provided by [Homebrew](https://brew.sh/) for example.
 Get Homebrew using this command:
 
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -28,9 +28,9 @@ Get the latest source code from GitLab and install it in your `HOME` directory:
 
     git clone https://gitlab.com/scripta/escriptorium.git $HOME/escriptorium
 
-## Install Python an Python modules
+## Install Python and Python modules
 
-MacOS already provides Python 3.8 which can be used for eScriptorium as part of the Command Line Deeloper Tools.
+macOS already provides Python 3.8 which can be used for eScriptorium as part of the Command Line Deeloper Tools.
 If those tools are not already installed (`/usr/bin/python3 --version` shows error message), those tools should be installed first:
 
     xcode-select --install
