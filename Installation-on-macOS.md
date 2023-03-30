@@ -30,7 +30,7 @@ Get the latest source code from GitLab and install it in your `HOME` directory:
 
 ## Install Python and Python modules
 
-macOS already provides Python 3.8 which can be used for eScriptorium as part of the Command Line Deeloper Tools.
+macOS already provides Python 3.8 which can be used for eScriptorium as part of the Command Line Developer Tools.
 If those tools are not already installed (`/usr/bin/python3 --version` shows error message), those tools should be installed first:
 
     xcode-select --install
