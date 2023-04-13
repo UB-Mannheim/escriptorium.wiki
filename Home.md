@@ -126,7 +126,8 @@ ImportError: cannot import name 'formatargspec' from 'inspect' (/usr/lib/python3
 ```
 
 It is currently not possible to run eScriptorium with Python 3.11.
-Add Debian sid to the list of apt sources. Then run
+Add Debian sid to the list of apt sources.
+Then use a [hack to get python3.10-distutils](https://groups.google.com/g/linux.debian.bugs.dist/c/rlrQZIolVm0/m/E5XeIs0oAgAJ) before running
 ```
 apt update
 apt install python3.10-dev python3.10-venv
