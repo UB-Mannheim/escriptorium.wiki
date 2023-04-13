@@ -118,6 +118,22 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'localhost'
 ```
 
+### Running with Debian bookworm
+
+The installation with the default Python 3.11 fails:
+```
+ImportError: cannot import name 'formatargspec' from 'inspect' (/usr/lib/python3.11/inspect.py)
+```
+
+It is currently not possible to run eScriptorium with Python 3.11.
+Add Debian sid to the list of apt sources. Then run
+```
+apt update
+apt install python3.10-dev python3.10-venv
+```
+
+With Python3.10 the installation works.
+
 ## Links
 
 * http://lectaurep.paris.inria.fr/document/117/part/2502/edit/ Demo instance
