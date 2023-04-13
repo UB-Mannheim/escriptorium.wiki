@@ -102,3 +102,19 @@ Now connect your web browser to http://localhost:8000/ and login with username a
 ## Using GPU
 
 Latest pytorch should support accelerated training, see https://pytorch.org/blog/introducing-accelerated-pytorch-training-on-mac/. This still has to be tested with kraken. Updated installation instructions will follow.
+
+# Alternate installation on macOS with podman
+
+Run Debian with podman:
+```
+podman run -ti --name escriptorium docker.io/debian:bookworm-slim
+```
+
+Upgrade installed packages and install package `sudo`:
+```
+apt update
+apt upgrade
+apt install sudo
+```
+
+Continue the installation by following the [instructions for Linux](https://ub-mannheim.github.io/eScriptorium_Dokumentation/Lokale_Installation_eScriptorium.html).
