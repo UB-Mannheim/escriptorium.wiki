@@ -30,19 +30,19 @@ Get the latest source code from GitLab and install it in your `HOME` directory:
 
 ## Install Python and Python modules
 
-macOS already provides Python 3.8 which can be used for eScriptorium as part of the Command Line Developer Tools.
+macOS already provides Python 3.9 which can be used for eScriptorium as part of the Command Line Developer Tools.
 If those tools are not already installed (`/usr/bin/python3 --version` shows error message), those tools should be installed first:
 
     xcode-select --install
 
-If Python 3.8 still does not work, running this command should help:
+If Python 3.9 still does not work, running this command should help:
 
     sudo xcode-select --switch /Library/Developer/CommandLineTools
 
 Then create a virtual Python environment and activate it:
 
-    /usr/bin/python3 -m venv $HOME/venv3.8
-    source $HOME/venv3.8/bin/activate
+    /usr/bin/python3 -m venv $HOME/venv3.9
+    source $HOME/venv3.9/bin/activate
 
 Update / install some basic Python packages:
 
@@ -50,7 +50,7 @@ Update / install some basic Python packages:
 
 Maybe the following hack is required before the required Python packages can be installed:
 
-    ln -s /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.8/lib/python3.8/config-3.8-darwin $VIRTUAL_ENV/lib/python3.8           
+    ln -s /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/config-3.9-darwin $VIRTUAL_ENV/lib/python3.9
 
 Install the required Python packages:
 
@@ -88,7 +88,7 @@ Get the Node modules and build the local code using these commands:
 
 Activate the virtual Python environment if it is not still active:
 
-    source $HOME/venv3.8/bin/activate
+    source $HOME/venv3.9/bin/activate
 
 Run the worker process and the web application:
 
