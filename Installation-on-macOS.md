@@ -48,16 +48,13 @@ Update / install some basic Python packages:
 
     pip install -U pip setuptools wheel
 
-Maybe the following hack is required before the required Python packages can be installed:
-
-    ln -s /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/config-3.9-darwin $VIRTUAL_ENV/lib/python3.9
-
 Install the required Python packages:
 
+    # Currently pyvips needs special handling.
+    pip install --debug --use-pep517 pyvips~=2.1.12
     export CPPFLAGS="-I$(brew --prefix)/opt/openssl@3/include"
     export LDFLAGS="-L$(brew --prefix)/opt/openssl@3/lib"
-    # The scipy version in requirements.txt cannot be installed.
-    pip install $(cat $HOME/escriptorium/app/requirements.txt|grep -v "^#"|grep -v scipy)
+    pip install -r $HOME/escriptorium/app/requirements.txt
 
 Unless the development mode is disabled later in the local settings, some additional packages are required:
 
