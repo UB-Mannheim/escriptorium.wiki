@@ -90,8 +90,10 @@ Activate the virtual Python environment if it is not still active:
 Run the worker process and the web application:
 
     export DJANGO_SETTINGS_MODULE=escriptorium.local_settings
+    export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+    export OMP_NUM_THREADS=1
     cd $HOME/escriptorium/app
-    celery -A escriptorium worker -l DEBUG &
+    celery -A escriptorium worker --concurrency 4 --loglevel DEBUG &
     python manage.py runserver --settings escriptorium.local_settings
 
 Now connect your web browser to http://localhost:8000/ and login with username and password `admin`.
