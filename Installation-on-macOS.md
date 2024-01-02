@@ -100,7 +100,7 @@ Now connect your web browser to http://localhost:8000/ and login with username a
 
 ## Using GPU
 
-Latest pytorch should support accelerated training, see https://pytorch.org/blog/introducing-accelerated-pytorch-training-on-mac/. This still has to be tested with kraken. Updated installation instructions will follow.
+Latest pytorch supports accelerated training (see [pytorch documentation](https://pytorch.org/blog/introducing-accelerated-pytorch-training-on-mac/)), but does not implement all operators which are used by kraken. At least the implementation of `aten::_ctc_loss` is still missing (see [related issue](https://github.com/mittagessen/kraken/issues/358)). Mixing the GPU and and the CPU is possible, but much slower than using only the CPU. Therefore segmentation, recognition and training only run on the CPU with macOS.
 
 # Alternate installation on macOS with podman
 
