@@ -3,7 +3,7 @@
 UB Mannheim uses _eScriptorium_ in its digitisation and OCR workflow.
 The production installation is available [online](https://ocr-bw.bib.uni-mannheim.de/escriptorium/).
 
-## Installation
+## Test Installation on Debian bullseye (outdated)
 
 A test installation was done on the servers ocr-01 and ub-blade-10.
 
@@ -33,8 +33,7 @@ This did not work and was not examined closer.
 
 #### Running with podman-compose (no root)
 
-This seems to work, but required a [patch for podman-compose](https://github.com/containers/podman-compose/pull/305).
-Meanwhile that patch was accepted, so it is no longer necessary to apply it locally.
+This seems to work.
 
 podman-compose does not get unqualified container images from docker.io by default,
 but `docker-compose.yml` for eScriptorium contains several such entries.
@@ -72,7 +71,7 @@ Therefore it is necessary to build your own Python 3.7 and use that for the inst
 #### Installation
 
 ```
-git clone git@gitlab.inria.fr:scripta/escriptorium.git
+git clone https://gitlab.com/scripta/escriptorium.git
 cd escriptorium
 
 python3.7 -m venv venv3.7
@@ -115,6 +114,7 @@ DEFAULT_FROM_EMAIL = 'noreply@bib.uni-mannheim.de'
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'localhost'
 ```
+### Running in non root
 
 Running in a non root URL does not work correctly with the sources from https://gitlab.com/scripta/escriptorium/, but https://gitlab.com/scripta/escriptorium/-/merge_requests/281 can be used to fix that.
 
