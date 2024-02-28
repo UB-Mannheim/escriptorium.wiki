@@ -96,9 +96,7 @@ python manage.py runserver --settings escriptorium.local_settings
 
 ## Open issues
 
-* Running a full installation with Apache2 and WSGI does not work because Debian bullseye provides a `libapache2-mod-wsgi-py3` based on Python 3.9 instead of the require 3.7.
-
-* Running in a non root URL does not work correctly.
+* Running a full installation with Apache2 and WSGI does not work because Debian bullseye provides a `libapache2-mod-wsgi-py3` based on Python 3.9 instead of the required 3.7. This might be solved, because latest eScriptorium even works with Python 3.11, but a test is still missing.
 
 ## Closed issues
 
@@ -118,22 +116,11 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'localhost'
 ```
 
+Running in a non root URL does not work correctly with the sources from https://gitlab.com/scripta/escriptorium/, but https://gitlab.com/scripta/escriptorium/-/merge_requests/281 can be used to fix that.
+
 ### Running with Debian bookworm
 
-The installation with the default Python 3.11 fails:
-```
-ImportError: cannot import name 'formatargspec' from 'inspect' (/usr/lib/python3.11/inspect.py)
-```
-
-It is currently not possible to run eScriptorium with Python 3.11.
-Add Debian sid to the list of apt sources.
-Then use a [hack to get python3.10-distutils](https://groups.google.com/g/linux.debian.bugs.dist/c/rlrQZIolVm0/m/E5XeIs0oAgAJ) before running
-```
-apt update
-apt install python3.10-dev python3.10-venv
-```
-
-With Python3.10 the installation works.
+Meanwhile it is also possible to run eScriptorium on Debian stable (bookworm) with Python 3.11.
 
 ## Links
 
