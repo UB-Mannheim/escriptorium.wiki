@@ -1,7 +1,7 @@
 # eScriptorium for UB Mannheim
 
-UB Mannheim tests _eScriptorium_ in its digitisation and OCR workflow.
-The test installation is available [online](https://ub-blade-10.bib.uni-mannheim.de/escriptorium/).
+UB Mannheim uses _eScriptorium_ in its digitisation and OCR workflow.
+The production installation is available [online](https://ocr-bw.bib.uni-mannheim.de/escriptorium/).
 
 ## Installation
 
