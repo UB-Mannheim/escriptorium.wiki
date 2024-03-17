@@ -39,7 +39,7 @@ You should
 
 1. From your terminal application, sign into the server as the root user, using the password or SSH key generated at the time of creating the server.
 
-    > If you can't sign in to the server using SSH, it could mean that SSH connections are blocked. In that case, sign into your account with your hosting provider and access the server using the hosting provider's browser-based terminal. You can use your terminal application later on after enabling SSH.
+    > If you can't sign into the server using SSH, it could mean that SSH connections are blocked. In that case, sign into your account with your hosting provider and access the server using the hosting provider's browser-based terminal. You can use your terminal application later on after enabling SSH.
 
 1. Update the server.
 
