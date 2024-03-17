@@ -25,8 +25,7 @@ In this guide, `escriptorium.example.com` is used as the FQDN for the eScriptori
 
 You should
 
-- have access to a terminal application that supports SSH connections
-- know how to use SSH to sign in to a remote server
+- have access to a terminal application
 - have basic Debian command line skills
 - know how to use a text editor in Debian (such as vi or nano)
 - have root access to the Debian server where you want to install eScriptorium (or login credentials for a non-root user with sudo permissions)
