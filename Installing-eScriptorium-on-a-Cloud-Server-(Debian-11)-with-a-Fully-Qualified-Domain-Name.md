@@ -1,8 +1,8 @@
 ## System Requirements
 
-To follow this guide, you should first create a cloud server with...
+To follow this guide, you should first create a cloud server with
 
-- At least 2 CPU cores (a shared CPU plan should be fine to get started)
+- At least 2 CPU cores
 - At least 4 GB of RAM
 - At least 20 GB of disk space
 - An IPv4 address
@@ -83,7 +83,7 @@ You should
 
 1. From a new window or tab of your terminal application, access the server with an SSH connection using the sudo user account. Replace `htrfan` with your the username you have created, and `77.77.77.77` with the IP address of your server.
 
-    For password authentication:
+    For password-based authentication:
 
     ```
     ssh htrfan@77.77.77.77
@@ -96,7 +96,7 @@ You should
     ```
 
 > [!TIP]
-> For more rigorous hardening and securing, such as setting up key-based authentication for the non-root user and blocking malicious login attempts, see this guide on [the Linux Handbook website](https://linuxhandbook.com/things-to-do-after-installing-linux-server/). 
+> For more rigorous security measures, such as setting up key-based authentication for the non-root user and blocking malicious login attempts, see this guide on [the Linux Handbook website](https://linuxhandbook.com/things-to-do-after-installing-linux-server/). 
 
 ## Step 2: Install the Apache Web Server
 
@@ -108,8 +108,7 @@ You should
 
     > Enter the password for the `htrfan` user when prompted by the sudo command.
 
-
-1. The Apache server may be blocked by the firewall set up earlier. To open both port 80 (normal, unencrypted web traffic) and port 443 (TLS/SSL encrypted traffic), enter the following command:
+1. The Apache server may be blocked by the firewall set up earlier. To open both port 80 (normal, unencrypted web traffic) and port 443 (TLS/SSL encrypted traffic), enter the below command:
 
     ```
     sudo ufw allow 'WWW Full'
@@ -186,7 +185,7 @@ You should
     sudo vi escriptorium.conf
     ```
 
-    Copy the following content into the file.
+    Copy the below content into the file.
 
     ```
     # eScriptorium
@@ -223,13 +222,12 @@ You should
     sudo apt install git postgresql postgresql-contrib libpq-dev redis-server gettext netcat-traditional jpegoptim pngcrush libvips build-essential python3 python3-dev python3-venv npm
     ```
 
-    > If error messages appear during the PostgreSQL installation, enter the following commands.
+    > If error messages appear during the PostgreSQL installation, enter the below commands.
 
-       ``` 
-        sudo apt update
-        sudo apt update --fix-missing
-        sudo apt install postgresql
-        ```
+       sudo apt update
+       sudo apt update --fix-missing
+       sudo apt install postgresql
+     
 
 1. Start the PostgreSQL and Redis servers.
 
@@ -248,7 +246,7 @@ You should
     (cd /tmp && sudo -u postgres createuser --superuser $(whoami))
     ```
 
-    If you want a different username, enter the below command, replacing 'yourusername' with the name you choose.
+    If you want a different username, enter the below command, replacing `yourusername` with a name of your choice.
 
     ```
     sudo -u postgres createuser --superuser yourusername
@@ -270,11 +268,13 @@ You should
 
 1. Go to the newly created `escriptorium` directory.
 
+    ```
     cd ~/escriptorium
+    ```
 
 1. Create and activate the virtual environment.
 
-    Enter the following commands.
+    Enter the below commands.
 
     ```
     python3 -m venv env
@@ -290,9 +290,9 @@ You should
 
     > This process can take a while. A good time for a break! 
     > 
-    > If you encounter an error related to conflict in dependencies, try to loosen the package version specified for Kraken in /app/requirements.txt. For example, change `kraken==4.3.12` to `kraken~=4.3.12`.
+    > If you encounter an error related to conflict in dependencies, try to loosen the package version specified for Kraken in /app/requirements.txt. For example, change `kraken==4.3.12` to `kraken~=4.3.12`. And run the above command again.
 
-1. Make your copy of the `local_settings.py` file.
+1. Create the `local_settings.py` file.
 
     ```
     cd $HOME/escriptorium/app/escriptorium
@@ -321,7 +321,7 @@ You should
     npm install
     ```
 
-    > If you see error messages, then you should run the following command. This should remove the critical errors. Other errors may persist, but you can ignore them for the time being.
+    > If you see error messages, run the below command. This should remove the critical errors. Other errors may persist, but you can ignore them for the time being.
   
     ```
     npm audit fix
@@ -329,7 +329,7 @@ You should
 
 ## Step 6: Run eScriptorium
 
-1. Run the command to run eScriptorium as a production instance.
+1. Run eScriptorium as a production instance.
 
     ```
     npm run production
@@ -361,9 +361,7 @@ You should
     DJANGO_SETTINGS_MODULE=escriptorium.local_settings celery -A escriptorium worker -l INFO &
     ```
 
-1. Start the server.
-
-    In the previously opened terminal, enter the below command.
+1. In the previously opened terminal, enter the below command to start the server.
 
     ```
     python manage.py runserver --settings escriptorium.local_settings
@@ -388,20 +386,20 @@ If you see the eScriptorium landing page, success!
 
 ## Post Installation
 
-### Restarting eScriptorium from the Terminal
+### Activate eScriptorium from the Terminal to Use the Site
 
 If you close the SSH connection, you won't be able to access the eScriptorium website.
 
 If you want to use the website again, you should activate eScriptorium again via the terminal. This should be done every time you want to use the eScriptorium website.
 
 ```
-    cd ~/escriptorium
-    source env/bin/activate
-    cd app
-    sudo service postgresql start
-    sudo service redis-server start
-    DJANGO_SETTINGS_MODULE=escriptorium.local_settings celery -A escriptorium worker -l INFO &
-    python manage.py runserver --settings escriptorium.local_settings
+cd ~/escriptorium
+source env/bin/activate
+cd app
+sudo service postgresql start
+sudo service redis-server start
+DJANGO_SETTINGS_MODULE=escriptorium.local_settings celery -A escriptorium worker -l INFO &
+python manage.py runserver --settings escriptorium.local_settings
 ```
     
 Then, open a browser tab and go to the URL of your eScriptorium instance.
