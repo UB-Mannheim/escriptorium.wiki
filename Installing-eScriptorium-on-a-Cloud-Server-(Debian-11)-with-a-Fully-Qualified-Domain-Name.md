@@ -320,7 +320,7 @@ You should
     npm install
     ```
 
-    > If you see error messages, run the below command. This should remove the critical errors. Other errors may persist, but you can ignore them for the time being.
+    > If you see an error message about vulnerabilities, run the below command. This should fix the critical vulnerabilities. Other vulnerabilities may persist, but you can ignore them for the time being.
   
     ```
     npm audit fix
