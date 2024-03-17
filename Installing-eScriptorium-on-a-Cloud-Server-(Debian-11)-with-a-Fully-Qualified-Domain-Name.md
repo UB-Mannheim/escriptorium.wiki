@@ -6,7 +6,7 @@ To follow this guide, you should first create a cloud server with
 - At least 4 GB of RAM
 - At least 20 GB of disk space
 - An IPv4 address
-- A fresh installation of Debian 11
+- Debian 11 as the operating system
 
 > [!NOTE]
 > The below instructions have been tested on Hetzner's Shared vCPU server with an x86 processor with 2 vCPUs, 4 GB RAM, and 40 GB SSD. However, a shared CPU server may not be ideal for high or sustained workloads. (The author of this article is not affiliated with Hetzner in any way.)
