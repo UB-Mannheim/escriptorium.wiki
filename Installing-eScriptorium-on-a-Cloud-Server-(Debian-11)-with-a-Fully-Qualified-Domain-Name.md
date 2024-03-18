@@ -386,6 +386,9 @@ If you see the eScriptorium landing page, success!
 > 
 > Sign in with the default username and password (admin, admin). Then, go to the profile settings of the admin user account and change the password.
 
+This is the default eScriptorium landing page as of March 2024:
+
+![eScriptorium landing page](https://github.com/sysmulch/portfolio/blob/8cab851f4264c667d0f73015a4a42c2dce699b10/images/Screenshot%202024-03-18%20at%2010-20-20%20eScriptorium%20-%20Homepage.png)
 
 ## Post Installation
 
