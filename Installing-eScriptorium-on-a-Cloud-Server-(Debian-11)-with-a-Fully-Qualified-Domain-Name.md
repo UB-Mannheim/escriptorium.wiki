@@ -1,3 +1,7 @@
+## Introduction
+
+The installation guide is for successfully installing eScriptorium on a cloud server running Debian 11 and making the eScriptorium website accessible with a fully qualified domain name (FQDN).
+
 ## System Requirements
 
 To follow this guide, you should first create a cloud server with
@@ -466,3 +470,7 @@ A better option is to enable eScriptorium to run as a service, explained below.
     [Install]
     WantedBy=multi-user.target
     ```
+
+## Acknowledgments
+
+This guide was written using [the installation guide template developed by The Good Docs Project](https://gitlab.com/tgdp/templates/-/blob/main/installation-guide/template-installation-guide.md). The author would like to thank Stefan Weil for helping him figure out how to install eScriptorium on a cloud server.
