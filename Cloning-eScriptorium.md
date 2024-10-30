@@ -35,3 +35,21 @@ df -BG /opt/escriptorium
 # Create the copy. This also takes much time.
 cp -a /opt/escriptorium /opt/es_next
 ```
+
+Now clean the directory `/opt/es_next` and update the code.
+Then create a new virtual Python environment:
+```
+python3.11 -m venv /opt/es_next/venv3.11
+source /opt/es_next/venv3.11/bin/activate
+pip install -U pip setuptools wheel
+pip install -r app/requirements.txt
+
+# Install node modules.
+cd /opt/es_next/front
+npm ci
+npm run build
+
+# Migrate the new database.
+cd /opt/es_next/app
+python manage.py migrate --settings escriptorium.local_settings
+```
