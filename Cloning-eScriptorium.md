@@ -32,6 +32,6 @@ du -BG -sc /opt/escriptorium
 # It must be large enough for a copy of the existing one.
 df -BG /opt/escriptorium
 
-# Create the copy.
+# Create the copy. This also takes much time.
 cp -a /opt/escriptorium /opt/es_next
 ```
