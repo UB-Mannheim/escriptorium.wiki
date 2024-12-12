@@ -474,6 +474,40 @@ A better option is to enable eScriptorium to run as a service, explained below.
     WantedBy=multi-user.target
     ```
 
+## Adding extras
+
+eScriptorium has several features which are not enabled by default and which require additional installation steps.
+
+### Additional export formats
+Markdown and TEI export are optional.
+Uncomment or add `EXPORT_OPENITI_MARKDOWN_ENABLED = True` and/or `EXPORT_TEI_XML_ENABLED = True` in your `local_settings.py` to enable these export formats.
+
+### Alignment
+
+Alignment is useful to integrate existing transcriptions which only exist in text or office formats.
+Uncomment or add `TEXT_ALIGNMENT_ENABLED = True` in your `local_settings.py` to enable this feature.
+
+It requires Java (`apt install default-jre-headless`) and the Python module passim
+which should normally already be installed in the virtual Python environment.
+
+### Search
+
+It is possible to search (and replace) transcribed text in all documents, the current project or the current document.
+
+The official eScriptorium requires Elasticsearch which must be installed and running as a service.
+Uncomment or add `DISABLE_ES_SEARCH = False` in your `local_settings.py` to enable this feature.
+
+UB Mannheim uses OpenSearch instead of Elasticsearch. This requires a [patch](https://gitlab.com/scripta/escriptorium/-/merge_requests/430).
+
+The search index is not updated automatically. Activate your virtual Python environment, change to the `app` subdirectory of your installation and run the index process:
+```
+# Update index for a single project.
+python manage.py index --settings escriptorium.local_settings --project-pks 613
+
+# Show help for other options.
+python manage.py index --settings escriptorium.local_settings --help
+```
+
 ## Acknowledgments
 
 This guide was written using [the installation guide template developed by The Good Docs Project](https://gitlab.com/tgdp/templates/-/blob/main/installation-guide/template-installation-guide.md). The author would like to thank Stefan Weil for helping him figure out how to install eScriptorium on a cloud server.
