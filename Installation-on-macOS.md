@@ -50,10 +50,6 @@ Update / install some basic Python packages:
 
 Install the required Python packages:
 
-    # Currently pyvips needs special handling.
-    pip install --debug --use-pep517 pyvips~=2.1.12
-    export CPPFLAGS="-I$(brew --prefix)/opt/openssl@3/include"
-    export LDFLAGS="-L$(brew --prefix)/opt/openssl@3/lib"
     pip install -r $HOME/escriptorium/app/requirements.txt
 
 Unless the development mode is disabled later in the local settings, some additional packages are required:
