@@ -67,15 +67,19 @@ Get the Node modules and build the local code using these commands:
     npm run build
 
 ## Final installation steps
+```
+createdb escriptorium
+cd $HOME/escriptorium/app
 
-    createdb escriptorium
-    cd $HOME/escriptorium/app
+# Create the expected database user. Set the password to "postgres" when you are asked.
+createuser -P -s -e postgres
 
-    # Copy the local settings. Optionally edit them for example to disable the development mode.
-    cp escriptorium/local_settings.py{.example,}
+# Copy the local settings. Optionally edit them for example to disable the development mode.
+cp escriptorium/local_settings.py{.example,}
 
-    python manage.py check --settings escriptorium.local_settings
-    python manage.py migrate --settings escriptorium.local_settings
+python manage.py check --settings escriptorium.local_settings
+python manage.py migrate --settings escriptorium.local_settings
+```
 
 ## Run eScriptorium
 
