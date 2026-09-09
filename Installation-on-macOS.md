@@ -13,7 +13,7 @@ copy on its first launch. That is expected, not a broken build; see
 
 ## Size
 
-The DMG (currently [eScriptorium-26.07-UBMA-20260909.dmg](https://ocr-bw.bib.uni-mannheim.de/experimental/eScriptorium-26.07-UBMA-20260909.dmg))
+The DMG (currently [eScriptorium-26.07-UBMA-20260910.dmg](https://ocr-bw.bib.uni-mannheim.de/experimental/eScriptorium-26.07-UBMA-20260910.dmg))
 is about **1.3 GB**, and the installed app takes about **2.5 GB**.
 Allow a few minutes for the download and for the copy into *Applications*.
 The size also means that even a *successful* start takes some time: the
