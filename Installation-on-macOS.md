@@ -1,5 +1,7 @@
 # Installing and running eScriptorium on macOS (DMG)
 
+**Update 2026-10-21: The current DMG is unfinished experimental work. Use the manual installation.**
+
 User guide for the self-contained `eScriptorium.app` (Apple Silicon, macOS 14+).
 The bundle includes everything it needs — a CPython 3.12 runtime with all
 Python dependencies, PostgreSQL, Redis, and a JRE — so no prerequisites,
